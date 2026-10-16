@@ -68,3 +68,9 @@ CyberLens does not operate a backend service and does not maintain a server-side
 ## Changes to this policy
 
 This privacy policy may be updated from time to time. Updates will be posted in this repository with a new effective date.
+
+## Contact
+
+For support, feedback, or collaboration, contact [mekvian@proton.me](mailto:mekvian@proton.me).
+
+GitHub: [mekvian](https://github.com/mekvian).
