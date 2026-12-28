@@ -1,6 +1,6 @@
 # CyberLens Privacy Policy
 
-**Version:** CyberLens 3.0.6 for Chrome and Firefox
+**Version:** CyberLens 3.0.7 for Chrome and Firefox
 
 **Last updated:** December 28, 2026
 
@@ -10,7 +10,7 @@ CyberLens helps you look up IP addresses, domains, URLs and file hashes. It reco
 
 On pages where the extension is allowed to run, CyberLens checks selected text and right-clicked links or media for a supported value. It can automatically remember a recognized value for the toolbar popup, even if you never open a provider. The popup also processes text you type or paste.
 
-For a right-click on plain text, CyberLens can recognize the single value under the pointer. To match it to the correct page, the page script temporarily holds the value, the page address and the time. This is separate from the popup record. The script stops using the value after 60 seconds, when the page address changes or when the page is hidden. A page-level menu action can use the current page URL, including when the page script cannot respond. Use the popup to check the exact value before sharing it.
+For a right-click on plain text, CyberLens can recognize the single value under the pointer. To match it to the correct page, the page script temporarily holds the value, the page address and the time. This is separate from the popup record. The script stops using the value after 60 seconds, when the page address changes or when the page is hidden. A page-level lookup uses the page address only when the page script confirms a background click. If the script cannot respond, this lookup stops without sending the page address. Use the popup to check the exact value before sharing it.
 
 ## What is saved and how to clear it
 
@@ -26,23 +26,25 @@ CyberLens uses browser session memory (`storage.session`) for one recent recogni
 
 The browser opens the provider's HTTPS address directly. The value may be included in the path, query string or URL fragment, sometimes in encoded form. Encoding does not make it private. A fragment is not sent in the initial HTTP request, but the destination page can read it. The browser may record lookup addresses in its history. Providers may receive your IP address and normal browser request information, use their own cookies, and process or retain lookups under their own privacy policies. Clearing CyberLens does not clear browser history or provider records.
 
-### Services in version 3.0.6
+### Services in version 3.0.7
 
 Each category includes **VirusTotal, Cisco Talos and IBM X-Force**, plus the following seven services:
 
 | Category | Additional services |
 | --- | --- |
-| IP | AbuseIPDB, Kaspersky OpenTIP, Shodan, LevelBlue OTX, MXToolbox, IPinfo, Spamhaus |
-| URL | urlscan.io, Kaspersky OpenTIP, Google Safe Browsing, LevelBlue OTX, Wayback Machine, Norton Safe Web, URLQuery |
-| Domain | MXToolbox, Kaspersky OpenTIP, LevelBlue OTX, urlscan.io, Shodan, Whois.com, Spamhaus |
-| Hash | Kaspersky OpenTIP, PolySwarm, Hybrid Analysis, Triage, LevelBlue OTX, Metalookup, URLQuery |
+| IP | AbuseIPDB, urlscan.io, Shodan, LevelBlue OTX, MXToolbox, IPinfo, Spamhaus |
+| URL | urlscan.io, Lookyloo, Google Safe Browsing, LevelBlue OTX, Wayback Machine, Norton Safe Web, URLQuery |
+| Domain | MXToolbox, URLQuery, LevelBlue OTX, urlscan.io, Shodan, Whois.com, Spamhaus |
+| Hash | VirScan, PolySwarm, Hybrid Analysis, Triage, LevelBlue OTX, Metalookup, URLQuery |
 
 Some lookups use different parts of the input:
 
 - **Whois.com** receives the domain, including a subdomain if supplied. It may display registration information for the parent domain.
-- **Kaspersky OpenTIP** receives only the hostname for a bare domain URL without an explicit port, path beyond the root, query or fragment. Other supported URL lookups with this provider use the full URL.
+- **Lookyloo (CIRCL)** receives the full URL in encoded form to find existing captures. A bare origin is searched with a trailing slash. This is a history search, not a safety verdict.
+- **VirScan** receives the MD5, SHA-1 or SHA-256 digest in the address of an existing report. CyberLens does not upload a file or request a new scan.
+- **urlscan.io** searches existing scans by primary IP address, domain, or page URL.
 - **Cisco Talos** receives a SHA-256 hash to prefill its form. You must submit the form there for a result. For MD5 and SHA-1, CyberLens opens the Talos form without including the hash.
-- **URLQuery** searches URLs without the scheme. Other providers may normalize addresses or omit fragments from their results.
+- **URLQuery** searches URLs without the scheme, domains by the submitted hostname, and hashes by observed content. Other providers may normalize addresses or omit fragments from their results.
 
 **Do not look up confidential values or addresses you are not authorized to share.** URLs can contain personal details, credentials or private identifiers. CyberLens blocks recognized local hosts, private IP literals and some sensitive URL parameters. It does not resolve hostnames to detect private networks or remove every secret.
 
