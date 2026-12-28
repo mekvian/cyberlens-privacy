@@ -1,78 +1,61 @@
 # CyberLens Privacy Policy
 
-Effective date: December 27, 2026
+**Version:** CyberLens 3.0.6 for Chrome and Firefox
 
-## Overview
+**Last updated:** December 28, 2026
 
-CyberLens is a browser extension for Chrome and Firefox that helps users investigate security artifacts such as IP addresses, domains, URLs, and file hashes by opening lookups in third-party security and OSINT services selected by the user.
+CyberLens helps you look up IP addresses, domains, URLs and file hashes. It recognizes values in your browser. **Selecting text or opening the right-click menu does not start an external lookup.** When you choose a lookup, your browser opens one or more third-party services. The developer does not receive a copy of your searches.
 
-CyberLens does not operate a backend service, require a user account, run analytics, show advertising, sell data, or track users.
+## What happens in your browser
 
-## Information handled locally
+On pages where the extension is allowed to run, CyberLens checks selected text and right-clicked links or media for a supported value. It can automatically remember a recognized value for the toolbar popup, even if you never open a provider. The popup also processes text you type or paste.
 
-CyberLens may handle the following information inside the user's browser:
+For a right-click on plain text, CyberLens can recognize the single value under the pointer. To match it to the correct page, the page script temporarily holds the value, the page address and the time. This is separate from the popup record. The script stops using the value after 60 seconds, when the page address changes or when the page is hidden. A page-level menu action can use the current page URL, including when the page script cannot respond. Use the popup to check the exact value before sharing it.
 
-- Text typed or pasted into the CyberLens popup.
-- Text selected on a webpage.
-- The single plain-text indicator directly under the pointer when right-clicking on a permitted page.
-- Link, media, or page URLs available through the browser context menu.
-- The detected indicator type, such as IP address, URL, domain, or hash.
-- The most recent recognized indicator and timestamp, kept in browser session memory (`storage.session`) so the popup can restore the last workflow until the browser closes or the user clicks Clear.
+## What is saved and how to clear it
 
-This information remains in the user's browser unless the user chooses to open an external tool from CyberLens. Private/incognito contexts and editable fields are excluded from saving to session memory.
+CyberLens uses browser session memory (`storage.session`) for one recent recognized value. The record can include the original and normalized text, the indicator type and category, the hash algorithm and a timestamp. A new recognized selection or lookup can replace it. The extension does not maintain a persistent search history or sync this record across devices.
 
-## Information CyberLens does not collect
+**Clear** empties the popup and removes the matching saved record. If you have edited the field or a newer selection has replaced it, that other record is not removed. The session record is also lost when the browser session ends or the extension is removed. CyberLens skips automatic capture in recognized editable fields and does not use this prefill record in private browsing. A lookup you choose in a private window still opens an external service.
 
-CyberLens does not collect, store on developer servers, or transmit to the developer:
+## When information leaves your browser
 
-- Names, email addresses, account identifiers, or contact details.
-- Passwords, payment information, or authentication tokens.
-- Browsing history for tracking or profiling.
-- Cookies or cross-site tracking identifiers.
-- Analytics, telemetry, advertising, or marketing data.
+- Selecting a provider in the popup or right-click menu opens that provider. Pressing Enter in the popup input opens VirusTotal.
+- **Open All** requests a tab for each of the ten providers in the chosen category. This can share the value with multiple independent services at once.
+- Depending on the category, CyberLens uses the IP address, domain, URL or MD5, SHA-1 or SHA-256 hash. It may normalize the value, restore a defanged address, or extract a host from a URL. Hash lookups do not upload the file.
 
-CyberLens does not sell, rent, or monetize user data.
+The browser opens the provider's HTTPS address directly. The value may be included in the path, query string or URL fragment, sometimes in encoded form. Encoding does not make it private. A fragment is not sent in the initial HTTP request, but the destination page can read it. The browser may record lookup addresses in its history. Providers may receive your IP address and normal browser request information, use their own cookies, and process or retain lookups under their own privacy policies. Clearing CyberLens does not clear browser history or provider records.
 
-## Third-party security tools
+### Services in version 3.0.6
 
-CyberLens provides shortcuts to third-party security and OSINT services. When the user clicks a tool button, presses Enter, uses a context menu action, or chooses Open All, CyberLens opens the selected third-party website(s) and includes the chosen indicator in that website's URL, path, query string, or URL fragment.
+Each category includes **VirusTotal, Cisco Talos and IBM X-Force**, plus the following seven services:
 
-Those requests are sent directly from the user's browser to the selected third-party service. CyberLens does not control those services, and their privacy practices are governed by their own policies.
+| Category | Additional services |
+| --- | --- |
+| IP | AbuseIPDB, Kaspersky OpenTIP, Shodan, LevelBlue OTX, MXToolbox, IPinfo, Spamhaus |
+| URL | urlscan.io, Kaspersky OpenTIP, Google Safe Browsing, LevelBlue OTX, Wayback Machine, Norton Safe Web, URLQuery |
+| Domain | MXToolbox, Kaspersky OpenTIP, LevelBlue OTX, urlscan.io, Shodan, Whois.com, Spamhaus |
+| Hash | Kaspersky OpenTIP, PolySwarm, Hybrid Analysis, Triage, LevelBlue OTX, Metalookup, URLQuery |
 
-Active third-party tools in CyberLens 3.0.3 are: VirusTotal, Cisco Talos, IBM X-Force, AbuseIPDB, Kaspersky OpenTIP, Shodan, LevelBlue OTX, MXToolbox, IPinfo, Spamhaus, urlscan.io, Google Safe Browsing, Wayback Machine, Norton Safe Web, URLQuery, Robtex, PolySwarm, Hybrid Analysis, Triage, and Metalookup.
+Some lookups use different parts of the input:
 
-Users should not submit sensitive, confidential, or private data to third-party tools unless they understand and accept the privacy policy of the selected service. Certain credential-bearing URL parameters are filtered locally, but this is not comprehensive redaction.
+- **Whois.com** receives the domain, including a subdomain if supplied. It may display registration information for the parent domain.
+- **Kaspersky OpenTIP** receives only the hostname for a bare domain URL without an explicit port, path beyond the root, query or fragment. Other supported URL lookups with this provider use the full URL.
+- **Cisco Talos** receives a SHA-256 hash to prefill its form. You must submit the form there for a result. For MD5 and SHA-1, CyberLens opens the Talos form without including the hash.
+- **URLQuery** searches URLs without the scheme. Other providers may normalize addresses or omit fragments from their results.
 
-## Browser permissions
+**Do not look up confidential values or addresses you are not authorized to share.** URLs can contain personal details, credentials or private identifiers. CyberLens blocks recognized local hosts, private IP literals and some sensitive URL parameters. It does not resolve hostnames to detect private networks or remove every secret.
 
-CyberLens requests browser permissions only to provide its extension features:
+## Browser permissions and developer practices
 
-- `contextMenus`: to show CyberLens actions in the right-click menu.
-- `storage`: to keep the most recent recognized indicator and timestamp in browser session memory (`storage.session`) for popup prefill.
-- Host access (`*://*/*` and content script matches `<all_urls>`): to recognize selected text, right-clicked plain-text indicators, and right-clicked links on permitted webpages, and to update the toolbar icon theme.
+- `contextMenus` adds right-click actions. `storage` supports session prefill.
+- Site access (`*://*/*` and content script matches for `<all_urls>`) enables recognition on permitted pages. Chrome also uses the page's color preference for its toolbar icon. Firefox uses toolbar theme icons.
+- Firefox declares browsing activity (`browsingActivity`), website content (`websiteContent`) and search terms (`searchTerms`) because user-initiated lookups may share page addresses, selected values and search inputs. CyberLens does not read your browser history or monitor unrelated searches.
 
-These permissions are not used for advertising, analytics, tracking, or selling data.
+CyberLens has no developer-operated lookup server, account system, advertising or analytics. It does not send telemetry to the developer, sell user information or use it for profiling. Fonts and icons are packaged locally. You can restrict site access or remove the extension in your browser's settings.
 
-## Data sharing
+## Contact and updates
 
-CyberLens does not automatically share user data with third parties. Data is sent to a third-party security tool only when the user chooses to open that tool from CyberLens. A URL may contain private query or fragment information.
+Questions about privacy: [mekvian@proton.me](mailto:mekvian@proton.me). Do not include confidential indicators or credentials in email or public issues.
 
-## Retention and user control
-
-The latest indicator is held in browser session memory until it is overwritten, cleared with the Clear button, cleared when the browser session ends, or CyberLens is removed.
-
-Users can avoid sending data to third-party services by not opening those tools from CyberLens. Users can also remove the extension at any time through browser settings.
-
-## Security
-
-CyberLens does not operate a backend service and does not maintain a server-side database of user information. Interactions with third-party tools occur directly between the user's browser and the selected service.
-
-## Changes to this policy
-
-This privacy policy may be updated from time to time. Updates will be posted in this repository with a new effective date.
-
-## Contact
-
-For support, feedback, or collaboration, contact [mekvian@proton.me](mailto:mekvian@proton.me). Do not include private indicators, credentials, or confidential investigation data in email or public issues.
-
-GitHub: [mekvian](https://github.com/mekvian).
+Changes to this policy are posted in [the CyberLens privacy repository](https://github.com/mekvian/cyberlens-privacy) with an updated date.
